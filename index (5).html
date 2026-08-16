@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BOMAYYEUVIETNAM | Baodepzai</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(30, 41, 59, 0.7);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.125);
+      border-radius: 24px;
+      padding: 30px 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .container::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.1) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .avatar-wrapper {
+      position: relative;
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 15px;
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #38bdf8;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+    }
+
+    .status-badge {
+      position: absolute;
+      bottom: 4px;
+      right: 4px;
+      width: 18px;
+      height: 18px;
+      background-color: #22c55e;
+      border: 3px solid #1e293b;
+      border-radius: 50%;
+    }
+
+    .name {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      background: linear-gradient(to right, #ffffff, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .bio {
+      font-size: 0.9rem;
+      color: #94a3b8;
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+
+    /* CARD PHÁT NHẠC */
+    .music-card {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .music-thumb {
+      width: 55px;
+      height: 55px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid #38bdf8;
+    }
+
+    .music-info {
+      flex: 1;
+      text-align: left;
+    }
+
+    .music-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #f8fafc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 180px;
+    }
+
+    .music-time {
+      font-size: 0.75rem;
+      color: #38bdf8;
+      margin: 4px 0;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 2px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: #38bdf8;
+      box-shadow: 0 0 8px #38bdf8;
+      transition: width 0.1s linear;
+    }
+
+    .play-btn {
+      background: rgba(56, 189, 248, 0.2);
+      border: 1px solid #38bdf8;
+      color: #38bdf8;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .play-btn:hover {
+      background: #38bdf8;
+      color: #0f172a;
+      transform: scale(1.05);
+    }
+
+    /* LINKS */
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 12px 18px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      color: #f8fafc;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .link-card i {
+      font-size: 1.2rem;
+      width: 28px;
+      text-align: center;
+      margin-right: 12px;
+      color: #38bdf8;
+    }
+
+    .link-card span {
+      flex-grow: 1;
+      text-align: left;
+    }
+
+    .link-card .arrow {
+      font-size: 0.85rem;
+      opacity: 0.5;
+    }
+
+    .link-card:hover {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: rgba(56, 189, 248, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .footer {
+      margin-top: 24px;
+      font-size: 0.8rem;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="avatar-wrapper">
+      <img src="https://i.ibb.co/4ZdZc0Z3/meme-meo-cong-san.jpg" alt="Avatar" class="avatar">
+      <div class="status-badge" title="Đang hoạt động"></div>
+    </div>
+
+    <h1 class="name">BOMAYYEUVIETNAM</h1>
+    <p class="bio">dev bomayyeuvietnam hub!</p>
+
+    <!-- CARD PHÁT NHẠC -->
+    <div class="music-card">
+      <img src="https://img.youtube.com/vi/HhcTaxixdSI/hqdefault.jpg" alt="Cover" class="music-thumb">
+      <div class="music-info">
+        <div class="music-title">Phép Màu - MAYDAYs ft. Minh Tốc</div>
+        <div class="music-time" id="time-display">0:00 - 0:00</div>
+        <div class="progress-bar" id="progress-bar">
+          <div class="progress-fill" id="progress"></div>
+        </div>
+      </div>
+      <button class="play-btn" onclick="togglePlay()" id="play-btn">
+        <i class="fas fa-play" id="play-icon"></i>
+      </button>
+    </div>
+
+    <!-- AUDIO LINK GITHUB RAW -->
+    <audio id="audio-player" src="https://github.com/banamkhoi/linh-ting/blob/main/Y2Mate.is%20-%20Php%20Mu%20n%20C%20G%20OST%20-%20MAYDAYs%20ft%20Minh%20Tc%20_%20Official%20Lyric%20Video.mp3?raw=true" loop></audio>
+
+    <div class="links">
+      <a href="https://facebook.com/HOCHIMINHMUONNAM.1975" target="_blank" class="link-card">
+        <i class="fab fa-facebook"></i>
+        <span>Facebook</span>
+        <i class="fas fa-chevron-right arrow"></i>
+      </a>
+
+      <a href="https://youtube.com/@bomayyeuvietnamyt" target="_blank" class="link-card">
+        <i class="fab fa-youtube"></i>
+        <span>YouTube</span>
+        <i class="fas fa-chevron-right arrow"></i>
+      </a>
+
+      <a href="https://tiktok.com/@bomayyeuvietnam_205" target="_blank" class="link-card">
+        <i class="fab fa-tiktok"></i>
+        <span>TikTok</span>
+        <i class="fas fa-chevron-right arrow"></i>
+      </a>
+
+      <a href="https://github.com/banamkhoi" target="_blank" class="link-card">
+        <i class="fab fa-github"></i>
+        <span>GitHub</span>
+        <i class="fas fa-chevron-right arrow"></i>
+      </a>
+    </div>
+
+    <div class="footer">
+      <p>© 2026 Designed by leminhtuanbao</p>
+    </div>
+  </div>
+
+  <script>
+    const audio = document.getElementById('audio-player');
+    const playIcon = document.getElementById('play-icon');
+    const progress = document.getElementById('progress');
+    const progressBar = document.getElementById('progress-bar');
+    const timeDisplay = document.getElementById('time-display');
+
+    function togglePlay() {
+      if (audio.paused) {
+        audio.muted = false;
+        audio.play().then(() => {
+          playIcon.className = 'fas fa-pause';
+        }).catch(err => console.log("Lỗi:", err));
+      } else {
+        audio.pause();
+        playIcon.className = 'fas fa-play';
+      }
+    }
+
+    audio.addEventListener('timeupdate', () => {
+      if (audio.duration) {
+        const percent = (audio.currentTime / audio.duration) * 100;
+        progress.style.width = percent + '%';
+
+        const curMin = Math.floor(audio.currentTime / 60);
+        const curSec = Math.floor(audio.currentTime % 60).toString().padStart(2, '0');
+        const durMin = Math.floor(audio.duration / 60);
+        const durSec = Math.floor(audio.duration % 60).toString().padStart(2, '0');
+
+        timeDisplay.innerText = `${curMin}:${curSec} - ${durMin}:${durSec}`;
+      }
+    });
+
+    progressBar.addEventListener('click', (e) => {
+      const width = progressBar.clientWidth;
+      const clickX = e.offsetX;
+      const duration = audio.duration;
+      if (duration) {
+        audio.currentTime = (clickX / width) * duration;
+      }
+    });
+
+    // MẶC ĐỊNH BẬT TỰ ĐỘNG KHI VÀO TRANG
+    window.addEventListener('DOMContentLoaded', () => {
+      audio.play().then(() => {
+        playIcon.className = 'fas fa-pause';
+      }).catch(() => {
+        audio.muted = true;
+        audio.play().then(() => {
+          playIcon.className = 'fas fa-pause';
+        });
+
+        const forceUnmute = () => {
+          audio.muted = false;
+          playIcon.className = 'fas fa-pause';
+          window.removeEventListener('click', forceUnmute);
+          window.removeEventListener('touchstart', forceUnmute);
+          window.removeEventListener('scroll', forceUnmute);
+        };
+
+        window.addEventListener('click', forceUnmute);
+        window.addEventListener('touchstart', forceUnmute);
+        window.addEventListener('scroll', forceUnmute);
+      });
+    });
+  </script>
+
+</body>
+</html>
