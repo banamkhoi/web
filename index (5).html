@@ -293,10 +293,11 @@
 
     function togglePlay() {
       if (audio.paused) {
-        audio.muted = false;
         audio.play().then(() => {
           playIcon.className = 'fas fa-pause';
-        }).catch(err => console.log("Lỗi:", err));
+        }).catch(err => {
+          console.log("Cần tương tác trang web trước khi phát:", err);
+        });
       } else {
         audio.pause();
         playIcon.className = 'fas fa-play';
@@ -326,29 +327,14 @@
       }
     });
 
-    // MẶC ĐỊNH BẬT TỰ ĐỘNG KHI VÀO TRANG
-    window.addEventListener('DOMContentLoaded', () => {
-      audio.play().then(() => {
-        playIcon.className = 'fas fa-pause';
-      }).catch(() => {
-        audio.muted = true;
+    // Phát tự động khi nhấn vào trang
+    document.body.addEventListener('click', () => {
+      if (audio.paused && playIcon.className.includes('fa-play')) {
         audio.play().then(() => {
           playIcon.className = 'fas fa-pause';
-        });
-
-        const forceUnmute = () => {
-          audio.muted = false;
-          playIcon.className = 'fas fa-pause';
-          window.removeEventListener('click', forceUnmute);
-          window.removeEventListener('touchstart', forceUnmute);
-          window.removeEventListener('scroll', forceUnmute);
-        };
-
-        window.addEventListener('click', forceUnmute);
-        window.addEventListener('touchstart', forceUnmute);
-        window.addEventListener('scroll', forceUnmute);
-      });
-    });
+        }).catch(() => {});
+      }
+    }, { once: true });
   </script>
 
 </body>
